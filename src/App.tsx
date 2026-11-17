@@ -1,40 +1,56 @@
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
-import { Hero } from './components/sections/Hero';
-import { ProblemSolution } from './components/sections/ProblemSolution';
-import { ERPEcosystem } from './components/sections/ERPEcosystem';
-import { CoreModules } from './components/sections/CoreModules';
-import { FeatureHighlights } from './components/sections/FeatureHighlights';
-import { Benefits } from './components/sections/Benefits';
-import { UseCases } from './components/sections/UseCases';
-import { HowItWorks } from './components/sections/HowItWorks';
-import { SecurityControl } from './components/sections/SecurityControl';
-import { Comparison } from './components/sections/Comparison';
-import { FAQ } from './components/sections/FAQ';
-import { FinalCTA } from './components/sections/FinalCTA';
+import { FloatingContact } from './components/ui/FloatingContact';
+import Home from './pages/Home';
+import About from './pages/About';
+import Features from './pages/Features';
+import Solutions from './pages/Solutions';
+import Pricing from './pages/Pricing';
+import Contact from './pages/Contact';
+import { Privacy, Terms } from './pages/Legal';
+import NotFound from './pages/NotFound';
+
+// Scroll to the #hash target on navigation, otherwise to the top.
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        el.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-white text-slate-800">
-      <Navbar />
-      
-      <main className="flex-grow pt-16">
-        <Hero />
-        <ProblemSolution />
-        <ERPEcosystem />
-        <CoreModules />
-        <FeatureHighlights />
-        <Benefits />
-        <UseCases />
-        <HowItWorks />
-        <SecurityControl />
-        <Comparison />
-        <FAQ />
-        <FinalCTA />
-      </main>
-
-      <Footer />
-    </div>
+    <BrowserRouter>
+      <ScrollManager />
+      <div className="min-h-screen flex flex-col font-sans bg-white text-slate-800">
+        <Navbar />
+        <main className="flex-grow pt-16">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/features" element={<Features />} />
+            <Route path="/solutions" element={<Solutions />} />
+            <Route path="/pricing" element={<Pricing />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+        <FloatingContact />
+      </div>
+    </BrowserRouter>
   );
 }
 

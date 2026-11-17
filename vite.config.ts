@@ -18,7 +18,11 @@ export default defineConfig({
     },
   },
   server: {
-    host: true
+    host: true,
+    // The ERP frontend uses 5173; the ERP backend allows this site's origin
+    // (CORS) on 5174 for local runs.
+    port: 5174,
+    strictPort: true,
   }
 })
 
