@@ -1,6 +1,12 @@
-// PLACEHOLDER PLANS. Names, prices, limits and module sets are NOT final.
-// Set PRICING_IS_PLACEHOLDER to false once real plans are decided.
-export const PRICING_IS_PLACEHOLDER = true;
+// Plan names, limits and prices are the ones sold in the ERP. They are loaded live from the ERP
+// (GET /public/plans); this list is the offline fallback and holds the marketing copy.
+// Every module is included on every plan. Plans differ only by how much you can run:
+// users, branches and warehouses (the limits the ERP enforces), plus the support level.
+export const PRICING_IS_PLACEHOLDER = false;
+
+/** Yearly price = this many months of the monthly price (about 17% saved). */
+export const YEARLY_MONTHS = 10;
+export const YEARLY_SAVING_PCT = Math.round((1 - YEARLY_MONTHS / 12) * 100);
 
 export type Currency = 'INR' | 'AED' | 'SAR';
 
@@ -14,64 +20,81 @@ export type Plan = {
   id: string;
   name: string;
   blurb: string;
-  price: Record<Currency, number>; // per month
+  /** List price per month, and per year when paid yearly. */
+  price: Record<Currency, number>;
+  yearly: Record<Currency, number>;
   users: string;
   branches: string;
+  warehouses: string;
+  support: string;
   featured?: boolean;
-  includes: string[];
 };
+
+const monthly = (inr: number, aed: number, sar: number): Pick<Plan, 'price' | 'yearly'> => ({
+  price: { INR: inr, AED: aed, SAR: sar },
+  yearly: { INR: inr * YEARLY_MONTHS, AED: aed * YEARLY_MONTHS, SAR: sar * YEARLY_MONTHS },
+});
 
 export const PLANS: Plan[] = [
   {
     id: 'starter',
     name: 'Starter',
     blurb: 'One shop, one counter.',
-    price: { INR: 999, AED: 49, SAR: 49 },
+    ...monthly(999, 49, 49),
     users: '3 users',
     branches: '1 branch',
-    includes: ['POS & Billing', 'Sales documents', 'Purchase', 'Inventory', 'Tax reports'],
+    warehouses: '1 warehouse',
+    support: 'Email support',
   },
   {
     id: 'standard',
-    name: 'Standard',
-    blurb: 'Growing business with full accounts.',
-    price: { INR: 2499, AED: 119, SAR: 119 },
+    name: 'Business',
+    blurb: 'A growing business with a few outlets.',
+    ...monthly(2499, 119, 119),
     users: '10 users',
     branches: '3 branches',
+    warehouses: '3 warehouses',
+    support: 'Email and WhatsApp support',
     featured: true,
-    includes: ['Everything in Starter', 'Accounting', 'Restaurant & Cafe', 'Batch and expiry', 'All reports'],
   },
   {
     id: 'professional',
-    name: 'Professional',
+    name: 'Pro',
     blurb: 'Multi-branch operations.',
-    price: { INR: 4999, AED: 239, SAR: 239 },
+    ...monthly(4999, 239, 239),
     users: '25 users',
     branches: '10 branches',
-    includes: ['Everything in Standard', 'Serialized inventory', 'Branch transfers', 'Print template designer', 'Audit reports'],
+    warehouses: '10 warehouses',
+    support: 'Priority support',
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise',
+    blurb: 'Large groups and chains.',
+    ...monthly(9999, 479, 479),
+    users: '60 users',
+    branches: '25 branches',
+    warehouses: 'Unlimited warehouses',
+    support: 'Priority support and onboarding',
   },
 ];
 
-export const COMPARE_ROWS: { label: string; values: [string | boolean, string | boolean, string | boolean] }[] = [
-  { label: 'Users', values: ['3', '10', '25'] },
-  { label: 'Branches', values: ['1', '3', '10'] },
-  { label: 'POS & Billing', values: [true, true, true] },
-  { label: 'Sales documents', values: [true, true, true] },
-  { label: 'Purchase', values: [true, true, true] },
-  { label: 'Inventory', values: [true, true, true] },
-  { label: 'Tax reports', values: [true, true, true] },
-  { label: 'Accounting', values: [false, true, true] },
-  { label: 'Restaurant & Cafe (KOT, KDS)', values: [false, true, true] },
-  { label: 'Batch and expiry', values: [false, true, true] },
-  { label: 'Serialized inventory', values: [false, false, true] },
-  { label: 'Print template designer', values: [false, false, true] },
-  { label: 'Audit reports', values: [false, false, true] },
+/** Rows that change between plans, in the order shown. Values follow PLANS. */
+export const COMPARE_ROWS: { label: string; key: 'users' | 'branches' | 'warehouses' | 'support' }[] = [
+  { label: 'Users', key: 'users' },
+  { label: 'Branches', key: 'branches' },
+  { label: 'Warehouses', key: 'warehouses' },
+  { label: 'Support', key: 'support' },
 ];
 
 export const PRICING_FAQ: { q: string; a: string }[] = [
   {
-    q: 'How does the free trial work?',
-    a: 'You get 14 days with every module open. No card is needed to start.',
+    q: 'Is there a free trial?',
+    a: 'Yes. You get 14 days with every module open and no card needed. The trial is sized for testing: 1 branch and 1 warehouse, and users only for restaurant and cafe businesses.',
+  },
+  {
+    q: 'What is the difference between the plans?',
+    a: 'Every plan includes every module. Plans differ by the number of users, branches and warehouses, and by the level of support.',
   },
   {
     q: 'What happens when the trial ends?',
@@ -82,11 +105,19 @@ export const PRICING_FAQ: { q: string; a: string }[] = [
     a: 'Yes. Items, ledgers and transactions entered during the trial stay in your account.',
   },
   {
-    q: 'Are prices inclusive of tax?',
-    a: 'No. Prices exclude GST in India and VAT in the GCC. Tax is added on the invoice.',
+    q: 'Monthly or yearly?',
+    a: 'Both are available. Paying yearly costs 10 months instead of 12, so you save about 17%.',
   },
   {
     q: 'Can I change plans later?',
-    a: 'Yes. An upgrade takes effect at once. A downgrade takes effect at the end of the paid period.',
+    a: 'Yes. You can move to a higher plan at any time. Ask us and we will switch your account.',
+  },
+  {
+    q: 'Are prices inclusive of tax?',
+    a: 'No. Prices exclude GST in India and VAT in the UAE and Saudi Arabia. Tax is added on the invoice.',
+  },
+  {
+    q: 'How do I pay?',
+    a: 'Send a plan request from the app. Our team confirms the amount with tax and records your payment, and your plan starts from that day.',
   },
 ];

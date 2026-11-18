@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { API_URL } from '@/config/site';
-import { PLANS, type Currency, type Plan } from '@/data/plans';
+import { PLANS, YEARLY_MONTHS, type Currency, type Plan } from '@/data/plans';
 
 /** Signup country (as the ERP sign-up form names it) for each website currency. */
 export const COUNTRY_FOR_CURRENCY: Record<Currency, string> = {
@@ -15,6 +15,8 @@ type ApiPlan = {
   description: string | null;
   max_users: number;
   max_branches: number;
+  /** null = unlimited */
+  max_warehouses?: number | null;
   prices: { currency: string; billing_interval: 'monthly' | 'yearly'; amount: number }[];
 };
 
@@ -36,23 +38,30 @@ export type LivePlans = {
 
 const users = (n: number) => `${n} user${n === 1 ? '' : 's'}`;
 const branches = (n: number) => `${n} branch${n === 1 ? '' : 'es'}`;
+const warehouses = (n: number | null | undefined) =>
+  n === null ? 'Unlimited warehouses' : n === undefined ? '' : `${n} warehouse${n === 1 ? '' : 's'}`;
 
 function merge(api: ApiPlan[]): Plan[] {
   return api.map((p) => {
     // Marketing copy (blurb, feature list, "most popular") stays on the site,
     // matched by plan code; names, limits and prices come from the ERP.
     const copy = PLANS.find((s) => s.id === p.code);
-    const monthly = (currency: Currency) =>
-      p.prices.find((x) => x.currency === currency && x.billing_interval === 'monthly')?.amount ?? NaN;
+    const priceOf = (currency: Currency, interval: 'monthly' | 'yearly') =>
+      p.prices.find((x) => x.currency === currency && x.billing_interval === interval)?.amount;
+    const monthly = (currency: Currency) => priceOf(currency, 'monthly') ?? NaN;
+    // Yearly list price from the ERP; ten months of the monthly price if none is set.
+    const yearly = (currency: Currency) => priceOf(currency, 'yearly') ?? monthly(currency) * YEARLY_MONTHS;
     return {
       id: p.code,
       name: p.name,
       blurb: p.description || copy?.blurb || '',
       price: { INR: monthly('INR'), AED: monthly('AED'), SAR: monthly('SAR') },
+      yearly: { INR: yearly('INR'), AED: yearly('AED'), SAR: yearly('SAR') },
       users: users(p.max_users),
       branches: branches(p.max_branches),
+      warehouses: warehouses(p.max_warehouses) || copy?.warehouses || '',
+      support: copy?.support ?? 'Email support',
       featured: copy?.featured,
-      includes: copy?.includes ?? [],
     };
   });
 }

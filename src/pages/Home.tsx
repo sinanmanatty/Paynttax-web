@@ -118,18 +118,18 @@ export default function Home() {
 
       <Section tone="muted">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-          <SectionHeading eyebrow="Pricing" title="Simple monthly plans" sub="Start with a free trial. Pick a plan when you are ready." />
+          <SectionHeading eyebrow="Pricing" title="Simple yearly plans" sub="Start with a free trial. Pick a plan when you are ready." />
           <Link to="/pricing" className={btnOutline}>
             Compare plans <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PLANS.map((p) => (
             <Card key={p.id} className={p.featured ? 'border-brand-600 ring-1 ring-brand-600' : ''}>
               <h3 className="font-semibold text-slate-900">{p.name}</h3>
               <p className="mt-1 text-sm text-slate-600">{p.blurb}</p>
               <p className="mt-4 text-sm text-slate-700">
-                {p.users} · {p.branches}
+                {p.users} · {p.branches} · {p.warehouses}
               </p>
             </Card>
           ))}
