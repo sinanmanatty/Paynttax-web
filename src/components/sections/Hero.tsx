@@ -11,17 +11,17 @@ export function Hero() {
           <p className="text-xs sm:text-sm font-bold tracking-widest uppercase text-brand-200">
             Cloud ERP · Accounting · Inventory · POS
           </p>
-          <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] text-white">
+          <h1 className="mt-5 text-[2rem] leading-[1.1] sm:text-5xl lg:text-5xl xl:text-6xl font-bold leading-[1.08] text-white">
             Run billing, stock and accounts from one ERP.
           </h1>
           <p className="mt-6 text-lg text-brand-100 max-w-xl leading-relaxed">
             PAYNTTAX gives retail, supermarkets, cafes and restaurants one system for POS, purchase,
             inventory, accounting and reports. Built for businesses in India and the GCC.
           </p>
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
             <a
               href={SIGNUP_URL}
-              className="inline-flex items-center px-7 py-3.5 rounded-lg bg-white text-brand-700 font-semibold shadow hover:bg-brand-50 transition-colors"
+              className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-white text-brand-700 font-semibold shadow hover:bg-brand-50 transition-colors"
             >
               Start free trial
             </a>
@@ -29,7 +29,7 @@ export function Hero() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg border border-white/40 font-semibold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-white/40 font-semibold text-white hover:bg-white/10 transition-colors"
             >
               <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
             </a>

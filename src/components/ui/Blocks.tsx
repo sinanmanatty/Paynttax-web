@@ -75,19 +75,19 @@ export function CTABand() {
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Try PAYNTTAX free for 14 days.</h2>
           <p className="mt-2 text-slate-300">Every module open. No card needed. Your data stays when you subscribe.</p>
         </div>
-        <div className="flex flex-wrap gap-4">
-          <a href={SIGNUP_URL} className="inline-flex items-center px-6 py-3 rounded-lg bg-white text-brand-700 font-semibold hover:bg-brand-50 transition-colors">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
+          <a href={SIGNUP_URL} className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white text-brand-700 font-semibold hover:bg-brand-50 transition-colors">
             Start free trial
           </a>
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/40 text-white font-semibold hover:bg-white/10 transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-white/40 text-white font-semibold hover:bg-white/10 transition-colors"
           >
             <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
           </a>
-          <Link to="/pricing" className="inline-flex items-center px-2 py-3 text-slate-300 font-medium hover:text-white transition-colors">
+          <Link to="/pricing" className="inline-flex items-center justify-center px-2 py-3 text-slate-300 font-medium hover:text-white transition-colors">
             See pricing
           </Link>
         </div>

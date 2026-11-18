@@ -50,14 +50,20 @@ export default function About() {
       <Section>
         <SectionHeading eyebrow="Why it exists" title="The problems it replaces" />
         <div className="overflow-hidden rounded-lg border border-slate-200">
-          <div className="grid grid-cols-2 bg-slate-100 text-sm font-semibold text-slate-700">
+          <div className="hidden sm:grid grid-cols-2 bg-slate-100 text-sm font-semibold text-slate-700">
             <div className="px-5 py-3">Before</div>
             <div className="px-5 py-3 border-l border-slate-200">With PAYNTTAX</div>
           </div>
           {PROBLEMS.map(([before, after]) => (
-            <div key={before} className="grid grid-cols-2 border-t border-slate-200 text-sm">
-              <div className="px-5 py-4 text-slate-600">{before}</div>
-              <div className="px-5 py-4 border-l border-slate-200 text-slate-900 font-medium">{after}</div>
+            <div key={before} className="grid sm:grid-cols-2 border-t first:border-t-0 sm:first:border-t border-slate-200 text-sm">
+              <div className="px-4 sm:px-5 pt-4 pb-2 sm:pb-4 text-slate-600">
+                <span className="sm:hidden block text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Before</span>
+                {before}
+              </div>
+              <div className="px-4 sm:px-5 pt-2 pb-4 sm:pt-4 sm:border-l border-slate-200 text-slate-900 font-medium">
+                <span className="sm:hidden block text-xs font-semibold uppercase tracking-wide text-brand-600 mb-1">With PAYNTTAX</span>
+                {after}
+              </div>
             </div>
           ))}
         </div>

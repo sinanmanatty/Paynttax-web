@@ -5,7 +5,7 @@ import { SITE, WHATSAPP_URL } from '@/config/site';
 import { SOLUTIONS } from '@/data/solutions';
 
 const input =
-  'mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600';
+  'mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', business: '', type: SOLUTIONS[0].name, message: '' });
@@ -73,7 +73,7 @@ export default function Contact() {
                 <textarea required rows={5} value={form.message} onChange={set('message')} className={input} />
               </label>
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <button type="submit" className={btnPrimary}>
                 <MessageCircle className="h-5 w-5" /> Send on WhatsApp
               </button>

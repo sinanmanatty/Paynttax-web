@@ -9,6 +9,7 @@ import { COUNTRY_FOR_CURRENCY, useLivePlans } from '@/lib/livePlans';
 export default function Pricing() {
   const [currency, setCurrency] = useState<Currency>('INR');
   const [open, setOpen] = useState<number | null>(0);
+  const [comparePlan, setComparePlan] = useState(0);
   const cur = CURRENCIES.find((c) => c.code === currency)!;
   const { plans: PLANS, taxFor, trialDays, live } = useLivePlans();
   const tax = taxFor(currency, cur.tax);
@@ -41,8 +42,8 @@ export default function Pricing() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <div className="inline-flex rounded-lg border border-slate-300 p-1 bg-white" role="tablist" aria-label="Country">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 sm:gap-4 mb-8">
+          <div className="flex w-full sm:w-auto sm:inline-flex rounded-lg border border-slate-300 p-1 bg-white" role="tablist" aria-label="Country">
             {CURRENCIES.map((c) => (
               <button
                 key={c.code}
@@ -50,23 +51,25 @@ export default function Pricing() {
                 aria-selected={currency === c.code}
                 onClick={() => setCurrency(c.code)}
                 className={cn(
-                  'px-4 py-1.5 rounded-md text-sm font-medium transition-colors',
+                  'flex-1 sm:flex-none min-h-10 px-2 sm:px-4 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap',
                   currency === c.code ? 'bg-brand-600 text-white' : 'text-slate-600 hover:bg-slate-100'
                 )}
               >
-                {c.label} ({c.code})
+                <span className="hidden sm:inline">{c.label} </span>
+                <span className="sm:hidden">{c.code}</span>
+                <span className="hidden sm:inline">({c.code})</span>
               </button>
             ))}
           </div>
           <p className="text-sm text-slate-500">Prices per month, exclusive of {taxText}.</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="grid md:grid-cols-3 gap-5 md:gap-4 lg:gap-5">
           {PLANS.map((p) => (
             <div
               key={p.id}
               className={cn(
-                'relative rounded-lg border bg-white p-6 flex flex-col',
+                'relative rounded-lg border bg-white p-5 lg:p-6 flex flex-col',
                 p.featured ? 'border-brand-600 ring-1 ring-brand-600' : 'border-slate-200'
               )}
             >
@@ -78,7 +81,7 @@ export default function Pricing() {
               <h2 className="text-lg font-bold text-slate-900">{p.name}</h2>
               <p className="mt-1 text-sm text-slate-600">{p.blurb}</p>
               <p className="mt-5">
-                <span className="text-4xl font-bold text-slate-900">{fmt(p.price[currency])}</span>
+                <span className="text-3xl lg:text-4xl font-bold text-slate-900">{fmt(p.price[currency])}</span>
                 <span className="text-slate-500"> /month</span>
               </p>
               <p className="mt-1 text-xs text-slate-500">+ {taxText}</p>
@@ -108,8 +111,46 @@ export default function Pricing() {
 
       <Section tone="muted">
         <SectionHeading title="Compare plans" />
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-          <table className="w-full text-sm min-w-[560px]">
+        {/* Phone: pick one plan, list its features. Tablet and up: full table. */}
+        <div className="md:hidden">
+          <div className="flex rounded-lg border border-slate-300 p-1 bg-white mb-4" role="tablist" aria-label="Plan">
+            {PLANS.map((p, i) => (
+              <button
+                key={p.id}
+                role="tab"
+                aria-selected={comparePlan === i}
+                onClick={() => setComparePlan(i)}
+                className={cn(
+                  'flex-1 min-h-10 px-2 py-1.5 rounded-md text-sm font-medium transition-colors truncate',
+                  comparePlan === i ? 'bg-brand-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                )}
+              >
+                {p.name}
+              </button>
+            ))}
+          </div>
+          <ul className="rounded-lg border border-slate-200 bg-white divide-y divide-slate-200 text-sm">
+            {compareRows.map((r) => {
+              const v = r.values[comparePlan];
+              return (
+                <li key={r.label} className="flex items-center justify-between gap-4 px-4 py-3">
+                  <span className="text-slate-700">{r.label}</span>
+                  <span className="text-slate-800 font-medium shrink-0">
+                    {v === true ? (
+                      <Check className="h-4 w-4 text-brand-600" aria-label="Included" />
+                    ) : v === false ? (
+                      <Minus className="h-4 w-4 text-slate-300" aria-label="Not included" />
+                    ) : (
+                      v
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="hidden md:block overflow-x-auto rounded-lg border border-slate-200 bg-white">
+          <table className="w-full text-sm">
             <thead>
               <tr className="bg-slate-100 text-left text-slate-700">
                 <th className="px-4 py-3 font-semibold">Feature</th>
