@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { Hero } from '../components/sections/Hero';
+import { ScreenShowcase } from '../components/sections/ScreenShowcase';
+import { BusinessStrip } from '../components/sections/BusinessStrip';
+import { BusinessTabs } from '../components/sections/BusinessTabs';
+import { StatsBand } from '../components/sections/StatsBand';
+import { Reveal } from '../components/ui/Motion';
 import { BrowserFrame } from '../components/ui/DeviceFrames';
-import { Card, CTABand, Container, Section, SectionHeading, btnOutline } from '../components/ui/Blocks';
+import { Card, CTABand, Section, SectionHeading, btnOutline } from '../components/ui/Blocks';
 import { cn } from '@/lib/utils';
 import { MODULES } from '@/data/modules';
-import { SOLUTIONS } from '@/data/solutions';
 import { PRICING_IS_PLACEHOLDER } from '@/data/plans';
 import { useLivePlans } from '@/lib/livePlans';
 import { SHOTS } from '@/config/site';
-
-const FACTS = ['14-day free trial', 'No card needed', 'GST and VAT ready', 'Multi-branch', 'English, Arabic, Hindi'];
 
 const HIGHLIGHTS = [
   {
@@ -34,20 +36,12 @@ const HIGHLIGHTS = [
 ];
 
 export default function Home() {
-  const { plans: PLANS, live } = useLivePlans();
+  const { plans: PLANS, live, trialDays } = useLivePlans();
   return (
     <>
       <Hero />
-
-      <div className="border-b border-slate-200 bg-white">
-        <Container className="py-5 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm font-medium text-slate-600">
-          {FACTS.map((f) => (
-            <span key={f} className="inline-flex items-center gap-2">
-              <Check className="h-4 w-4 text-brand-600" /> {f}
-            </span>
-          ))}
-        </Container>
-      </div>
+      <ScreenShowcase />
+      <BusinessStrip />
 
       <Section>
         <SectionHeading
@@ -56,30 +50,31 @@ export default function Home() {
           sub="Each module works on its own. Together they share one set of items, customers and ledgers."
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {MODULES.map((m) => (
+          {MODULES.map((m, i) => (
+            <Reveal key={m.id} delay={(i % 3) * 0.08} className="h-full">
             <Link
-              key={m.id}
               to={`/features#${m.id}`}
-              className="group rounded-lg border border-slate-200 bg-white p-5 hover:border-brand-400 hover:shadow-sm transition-all"
+              className="group block h-full rounded-lg border border-slate-200 bg-white p-5 hover:border-brand-400 hover:shadow-md transition-all"
             >
               <div className="flex items-center gap-3">
-                <span className="h-10 w-10 rounded-md bg-brand-50 text-brand-600 flex items-center justify-center">
-                  <m.icon className="h-5 w-5" />
+                <span className="h-12 w-12 shrink-0 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center transition-all group-hover:bg-brand-600 group-hover:text-white group-hover:-rotate-6">
+                  <m.icon className="h-6 w-6" />
                 </span>
                 <h3 className="font-semibold text-slate-900">{m.name}</h3>
                 <ArrowRight className="ml-auto h-4 w-4 text-slate-300 group-hover:text-brand-600 transition-colors" />
               </div>
               <p className="mt-3 text-sm text-slate-600 leading-relaxed">{m.summary}</p>
             </Link>
+            </Reveal>
           ))}
         </div>
       </Section>
 
-      <Section tone="muted">
+      <Section tone="muted" className="overflow-hidden">
         <div className="space-y-16">
           {HIGHLIGHTS.map((h, i) => (
             <div key={h.title} className="grid lg:grid-cols-2 gap-10 items-center">
-              <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
+              <Reveal x={i % 2 === 1 ? 32 : -32} y={0} className={i % 2 === 1 ? 'lg:order-2' : ''}>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">{h.title}</h2>
                 <p className="mt-3 text-slate-600 leading-relaxed">{h.text}</p>
                 <ul className="mt-5 space-y-2">
@@ -89,33 +84,18 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-              </div>
-              <BrowserFrame src={h.shot.src} label={h.shot.label} className="shadow-lg" />
+              </Reveal>
+              <Reveal delay={0.1}>
+                <BrowserFrame src={h.shot.src} label={h.shot.label} className="shadow-lg" />
+              </Reveal>
             </div>
           ))}
         </div>
       </Section>
 
-      <Section>
-        <SectionHeading
-          eyebrow="Solutions"
-          title="Set up for your kind of business"
-          sub="Choose a business type at signup. PAYNTTAX shows the screens that type needs."
-        />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {SOLUTIONS.map((s) => (
-            <Link
-              key={s.id}
-              to={`/solutions#${s.id}`}
-              className="rounded-lg border border-slate-200 p-5 hover:border-brand-400 hover:shadow-sm transition-all"
-            >
-              <s.icon className="h-6 w-6 text-brand-600" />
-              <h3 className="mt-3 font-semibold text-slate-900">{s.name}</h3>
-              <p className="mt-1 text-sm text-slate-600">{s.tagline}</p>
-            </Link>
-          ))}
-        </div>
-      </Section>
+      <BusinessTabs />
+
+      <StatsBand trialDays={trialDays} />
 
       <Section tone="muted">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">

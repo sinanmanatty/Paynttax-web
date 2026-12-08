@@ -61,3 +61,156 @@
     text-wrap: balance;
   }
 }
+
+/* Home page motion. Everything here stops for visitors who ask for reduced motion. */
+@layer utilities {
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
+  }
+
+  .hero-in {
+    animation: rise-in 0.6s ease-out both;
+  }
+
+  .chip-in {
+    animation: pop-in 0.45s ease-out both;
+  }
+
+  .chip-float {
+    animation: bob 3.2s ease-in-out 3;
+  }
+
+  .strip-track {
+    animation: slide-left 40s linear infinite;
+  }
+
+  .strip:hover .strip-track,
+  .strip-track.is-paused {
+    animation-play-state: paused;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translate(var(--reveal-x, 0), var(--reveal-y, 24px));
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+
+  .reveal.is-seen {
+    opacity: 1;
+    transform: none;
+  }
+
+  .art-move {
+    transition: transform 0.35s ease;
+  }
+
+  /* Business scenes: steps play in order once the scene is on screen. */
+  .scene-step {
+    animation: rise-in 0.45s ease-out both;
+    animation-delay: var(--d, 0s);
+  }
+
+  .scene-art {
+    animation: bob 3.2s ease-in-out 3;
+  }
+
+  .reveal:not(.is-seen) .scene-step {
+    animation: none;
+    opacity: 0;
+  }
+
+  .reveal:not(.is-seen) .scene-art {
+    animation: none;
+  }
+
+  .scan::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+    opacity: 0;
+    animation: scan 1.2s ease-in-out 3;
+  }
+
+  .group:hover .art-move,
+  .group:focus-visible .art-move {
+    transform: translateY(-5px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-in,
+    .chip-in,
+    .chip-float,
+    .strip-track {
+      animation: none;
+    }
+
+    .strip-track {
+      width: auto;
+    }
+
+    .strip-track > ul {
+      flex-shrink: 1;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0 1rem;
+    }
+
+    .strip-copy,
+    .strip-toggle {
+      display: none;
+    }
+
+    .art-move {
+      transition: none;
+    }
+
+    .scene-step,
+    .scene-art,
+    .scan::after {
+      animation: none;
+    }
+
+    .reveal:not(.is-seen) .scene-step {
+      opacity: 1;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.8) translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes scan {
+  0% { top: 0; opacity: 0.9; }
+  90% { opacity: 0.9; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes slide-left {
+  to { transform: translateX(-50%); }
+}
