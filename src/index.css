@@ -25,10 +25,22 @@
   html {
     font-family: 'Inter', system-ui, sans-serif;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
     @apply text-slate-600 bg-white antialiased;
+    overflow-wrap: break-word;
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+
+  @media (pointer: coarse) {
+    :where(button, select, input:not([type="checkbox"], [type="radio"]), [role="button"], [role="tab"]) {
+      min-block-size: 44px;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {

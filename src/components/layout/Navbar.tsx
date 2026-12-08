@@ -94,7 +94,7 @@ export function Navbar() {
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b border-slate-200 absolute top-full left-0 right-0 shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto">
-          <div className="max-w-7xl mx-auto px-2 pt-2 pb-4 space-y-1 sm:px-4">
+          <div className="max-w-7xl mx-auto px-2 pt-2 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-1 sm:px-4">
             {navLinks.map((link) => (
               <Link
                 key={link.name}

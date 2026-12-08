@@ -3,6 +3,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { Hero } from '../components/sections/Hero';
 import { BrowserFrame } from '../components/ui/DeviceFrames';
 import { Card, CTABand, Container, Section, SectionHeading, btnOutline } from '../components/ui/Blocks';
+import { cn } from '@/lib/utils';
 import { MODULES } from '@/data/modules';
 import { SOLUTIONS } from '@/data/solutions';
 import { PRICING_IS_PLACEHOLDER } from '@/data/plans';
@@ -123,7 +124,7 @@ export default function Home() {
             Compare plans <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={cn('grid gap-4 sm:grid-cols-2', PLANS.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
           {PLANS.map((p) => (
             <Card key={p.id} className={p.featured ? 'border-brand-600 ring-1 ring-brand-600' : ''}>
               <h3 className="font-semibold text-slate-900">{p.name}</h3>

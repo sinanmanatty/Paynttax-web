@@ -25,13 +25,14 @@ export default function Pricing() {
   const [comparePlan, setComparePlan] = useState(1);
   const cur = CURRENCIES.find((c) => c.code === currency)!;
   const { plans: PLANS, taxFor, trialDays, live } = useLivePlans();
+  const safeComparePlan = Math.min(comparePlan, Math.max(0, PLANS.length - 1));
   const tax = taxFor(currency, cur.tax);
   const taxText = tax.rate === null ? tax.label : `${tax.label} ${tax.rate}%`;
   const signupHref = signupUrlFor(COUNTRY_FOR_CURRENCY[currency]);
   const fmt = (n: number) =>
     Number.isFinite(n) ? `${cur.symbol}${Math.round(n).toLocaleString(currency === 'INR' ? 'en-IN' : 'en-US')}` : 'Contact us';
   const yearly = interval === 'yearly';
-  const rowValue = (planIndex: number, key: (typeof COMPARE_ROWS)[number]['key']) => PLANS[planIndex][key];
+  const rowValue = (planIndex: number, key: (typeof COMPARE_ROWS)[number]['key']) => PLANS[planIndex]?.[key] ?? '';
 
   return (
     <>
@@ -95,13 +96,13 @@ export default function Pricing() {
           Prices are per company, {yearly ? 'billed yearly' : 'billed monthly'}, exclusive of {taxText}.
         </p>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4 xl:gap-5">
+        <div className={cn('grid gap-5 sm:grid-cols-2 lg:gap-4 xl:gap-5', PLANS.length === 3 ? 'lg:grid-cols-3' : PLANS.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-4')}>
           {PLANS.map((p) => (
             <div
               key={p.id}
               className={cn(
                 'relative rounded-lg border bg-white p-5 xl:p-6 flex flex-col',
-                p.featured ? 'border-brand-600 ring-1 ring-brand-600' : 'border-slate-200'
+                p.featured ? 'border-brand-600 ring-1 ring-brand-600 shadow-md' : 'border-slate-200'
               )}
             >
               {p.featured && (
@@ -131,13 +132,13 @@ export default function Pricing() {
               <a
                 href={signupHref}
                 className={cn(
-                  'mt-6 inline-flex justify-center rounded-lg px-5 py-2.5 font-semibold transition-colors',
+                  'mt-6 inline-flex min-h-[44px] items-center justify-center rounded-lg px-5 py-2.5 font-semibold transition-colors',
                   p.featured ? 'bg-brand-600 text-white hover:bg-brand-700' : 'border border-slate-300 text-slate-800 hover:bg-slate-50'
                 )}
               >
                 Start free trial
               </a>
-              <a href="#compare-plans" className="mt-3 text-center text-sm text-slate-500 hover:text-brand-700">
+              <a href="#compare-plans" className="mt-3 text-center text-sm text-slate-500 hover:text-brand-700 py-1">
                 Compare plans
               </a>
             </div>
@@ -168,44 +169,51 @@ export default function Pricing() {
         />
         {/* Phone: pick one plan, list its limits. Tablet and up: full table. */}
         <div className="md:hidden">
-          <div className="grid grid-cols-4 rounded-lg border border-slate-300 p-1 bg-white mb-4" role="tablist" aria-label="Plan">
+          <div className="flex overflow-x-auto gap-1 rounded-lg border border-slate-300 p-1 bg-white mb-4 scrollbar-none" role="tablist" aria-label="Plan">
             {PLANS.map((p, i) => (
               <button
                 key={p.id}
                 role="tab"
-                aria-selected={comparePlan === i}
+                aria-selected={safeComparePlan === i}
                 onClick={() => setComparePlan(i)}
                 className={cn(
-                  'min-h-10 px-1 py-1.5 rounded-md text-xs font-medium transition-colors truncate',
-                  comparePlan === i ? 'bg-brand-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                  'flex-1 min-w-[5.5rem] min-h-[44px] px-3 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
+                  safeComparePlan === i ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
                 )}
               >
                 {p.name}
               </button>
             ))}
           </div>
-          <ul className="rounded-lg border border-slate-200 bg-white divide-y divide-slate-200 text-sm">
+          <ul className="rounded-lg border border-slate-200 bg-white divide-y divide-slate-200 text-sm shadow-sm">
             <li className="flex items-center justify-between gap-4 px-4 py-3">
               <span className="text-slate-700">Price</span>
-              <span className="text-slate-800 font-medium shrink-0">
-                {fmt(yearly ? PLANS[comparePlan].yearly[currency] : PLANS[comparePlan].price[currency])}/{yearly ? 'yr' : 'mo'}
+              <span className="text-slate-800 font-semibold shrink-0">
+                {fmt(yearly ? PLANS[safeComparePlan]?.yearly[currency] : PLANS[safeComparePlan]?.price[currency])}/{yearly ? 'yr' : 'mo'}
               </span>
             </li>
             {COMPARE_ROWS.map((r) => (
               <li key={r.key} className="flex items-center justify-between gap-4 px-4 py-3">
                 <span className="text-slate-700">{r.label}</span>
-                <span className="text-slate-800 font-medium text-right">{rowValue(comparePlan, r.key)}</span>
+                <span className="text-slate-800 font-medium text-right">{rowValue(safeComparePlan, r.key)}</span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="hidden md:block overflow-x-auto rounded-lg border border-slate-200 bg-white">
-          <table className="w-full text-sm">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Plan comparison table"
+          className="hidden md:block overflow-x-auto rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-600 shadow-sm"
+        >
+          <table className="w-full text-sm border-collapse">
             <thead>
               <tr className="border-b border-slate-200 text-left text-slate-700">
-                <th className="px-4 py-4 font-semibold uppercase tracking-wide text-xs text-slate-500">Feature</th>
+                <th className="sticky left-0 z-20 bg-white px-4 py-4 font-semibold uppercase tracking-wide text-xs text-slate-500 shadow-[1px_0_0_0_#e2e8f0]">
+                  Feature
+                </th>
                 {PLANS.map((p) => (
-                  <th key={p.id} className={cn('px-4 py-4 text-center', p.featured && 'bg-brand-50')}>
+                  <th key={p.id} className={cn('px-4 py-4 text-center min-w-[120px]', p.featured && 'bg-brand-50')}>
                     <span className="block font-semibold text-slate-900">{p.name}</span>
                     <span className="block font-bold text-brand-700">
                       {fmt(yearly ? p.yearly[currency] : p.price[currency])}
@@ -218,7 +226,9 @@ export default function Pricing() {
             <tbody>
               {COMPARE_ROWS.map((r) => (
                 <tr key={r.key} className="border-t border-slate-200">
-                  <td className="px-4 py-3 text-slate-700">{r.label}</td>
+                  <td className="sticky left-0 z-10 bg-white px-4 py-3 text-slate-700 font-medium shadow-[1px_0_0_0_#e2e8f0]">
+                    {r.label}
+                  </td>
                   {PLANS.map((p) => (
                     <td key={p.id} className={cn('px-4 py-3 text-center text-slate-800', p.featured && 'bg-brand-50')}>
                       {p[r.key]}

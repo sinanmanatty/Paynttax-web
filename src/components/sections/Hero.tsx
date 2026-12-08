@@ -11,7 +11,7 @@ export function Hero() {
           <p className="text-xs sm:text-sm font-bold tracking-widest uppercase text-brand-200">
             Cloud ERP · Accounting · Inventory · POS
           </p>
-          <h1 className="mt-5 text-[2rem] leading-[1.1] sm:text-5xl lg:text-5xl xl:text-6xl font-bold leading-[1.08] text-white">
+          <h1 className="mt-5 text-[2rem] sm:text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.1] text-white text-balance">
             Run billing, stock and accounts from one ERP.
           </h1>
           <p className="mt-6 text-lg text-brand-100 max-w-xl leading-relaxed">
@@ -42,11 +42,11 @@ export function Hero() {
 
         <div className="relative pb-10 lg:pb-0">
           <BrowserFrame src={SHOTS.dashboard} label="Dashboard" />
-          <PhoneFrame src={SHOTS.mobile} label="Mobile" className="absolute -right-2 -bottom-4 w-28 sm:w-36" />
+          <PhoneFrame src={SHOTS.mobile} label="Mobile" className="absolute right-0 sm:-right-2 -bottom-4 w-28 sm:w-36" />
           <BrowserFrame
             src={SHOTS.pos}
             label="POS"
-            className="absolute -left-4 -bottom-6 w-40 sm:w-56 hidden sm:block"
+            className="absolute -left-2 sm:-left-4 -bottom-6 w-40 sm:w-56 hidden sm:block"
           />
         </div>
       </div>
