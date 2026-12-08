@@ -88,9 +88,15 @@
     animation: slide-left 40s linear infinite;
   }
 
-  .strip:hover .strip-track,
   .strip-track.is-paused {
     animation-play-state: paused;
+  }
+
+  /* Pause on hover for a mouse only. On a phone a tap leaves :hover stuck on. */
+  @media (hover: hover) and (pointer: fine) {
+    .strip:hover .strip-track {
+      animation-play-state: paused;
+    }
   }
 
   .reveal {

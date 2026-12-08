@@ -20,6 +20,10 @@ export function Navbar() {
     { name: 'Contact', href: '/contact' },
   ];
 
+  // The phone menu also lists Home, and the closed header names the current page.
+  const mobileLinks = [{ name: 'Home', href: '/' }, ...navLinks];
+  const currentPage = mobileLinks.find((link) => link.href === pathname.replace(/(.)\/$/, '$1'))?.name;
+
   return (
     <header
       className="fixed top-0 left-0 right-0 z-50 h-16 flex items-center bg-white border-b border-slate-200"
@@ -73,7 +77,13 @@ export function Navbar() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex items-center lg:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
+            {currentPage && (
+              <span className="rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">
+                <span className="sr-only">Current page: </span>
+                {currentPage}
+              </span>
+            )}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -95,18 +105,27 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b border-slate-200 absolute top-full left-0 right-0 shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto">
           <div className="max-w-7xl mx-auto px-2 pt-2 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-1 sm:px-4">
-            {navLinks.map((link) => (
-              <Link
+            {mobileLinks.map((link) => (
+              <NavLink
                 key={link.name}
                 to={link.href}
-                className="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50"
+                end={link.href === '/'}
+                onClick={() => setMobileMenuOpen(false)}
+                className={({ isActive }) =>
+                  cn(
+                    'block px-3 py-3 rounded-md border-l-4 text-base font-medium',
+                    isActive
+                      ? 'border-brand-600 bg-brand-50 text-brand-700 font-semibold'
+                      : 'border-transparent text-slate-700 hover:text-brand-600 hover:bg-slate-50'
+                  )
+                }
               >
                 {link.name}
-              </Link>
+              </NavLink>
             ))}
             <a
               href={LOGIN_URL}
-              className="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50"
+              className="block px-3 py-3 rounded-md border-l-4 border-transparent text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50"
             >
               Login
             </a>
