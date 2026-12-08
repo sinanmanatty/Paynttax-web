@@ -108,35 +108,15 @@
     transition: transform 0.35s ease;
   }
 
-  /* Business scenes: steps play in order once the scene is on screen. */
+  /* Flow steps play in order once they are on screen. */
   .scene-step {
     animation: rise-in 0.45s ease-out both;
     animation-delay: var(--d, 0s);
   }
 
-  .scene-art {
-    animation: bob 3.2s ease-in-out 3;
-  }
-
   .reveal:not(.is-seen) .scene-step {
     animation: none;
     opacity: 0;
-  }
-
-  .reveal:not(.is-seen) .scene-art {
-    animation: none;
-  }
-
-  .scan::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 2px;
-    background: #ef4444;
-    box-shadow: 0 0 8px #ef4444;
-    opacity: 0;
-    animation: scan 1.2s ease-in-out 3;
   }
 
   .group:hover .art-move,
@@ -172,9 +152,7 @@
       transition: none;
     }
 
-    .scene-step,
-    .scene-art,
-    .scan::after {
+    .scene-step {
       animation: none;
     }
 
@@ -203,12 +181,6 @@
 @keyframes bob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
-}
-
-@keyframes scan {
-  0% { top: 0; opacity: 0.9; }
-  90% { opacity: 0.9; }
-  100% { top: 100%; opacity: 0; }
 }
 
 @keyframes slide-left {
