@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { Check, ChefHat, Clock, FileText, ScanBarcode, Wrench } from 'lucide-react';
+import { Check, ChefHat, Clock, FileText, ScanBarcode, Shirt, Wrench } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { BusinessArt } from './BusinessArt';
 
@@ -143,6 +143,25 @@ const SCENES: Record<string, { main: ReactNode; side: ReactNode }> = {
       <>
         <Note text="Ticket sent to kitchen" delay={2.1} />
         <Note text="Thermal receipt printed" delay={2.6} />
+      </>
+    ),
+  },
+  laundry: {
+    main: (
+      <Panel title="Laundry order" icon={Shirt}>
+        <Line left="Shirt: wash and iron" right="x 3" delay={0.3} />
+        <Line left="Suit: dry clean" right="x 1" delay={0.7} />
+        <Line left="Wash and fold" right="2.5 kg" delay={1.1} />
+        <Line left="Home delivery" delay={1.5} />
+        <p className="scene-step mt-1 flex items-center gap-1.5 text-xs font-bold text-emerald-600" style={at(1.9)}>
+          <Check className="h-3.5 w-3.5" strokeWidth={3} /> Ready for handover
+        </p>
+      </Panel>
+    ),
+    side: (
+      <>
+        <Note text="Tag printed for each piece" delay={2.3} />
+        <Note text="Ready message prepared" delay={2.7} />
       </>
     ),
   },

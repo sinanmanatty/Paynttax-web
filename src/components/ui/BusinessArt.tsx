@@ -69,6 +69,21 @@ const ART: Record<string, ReactNode> = {
       <path d="M151 52h16M151 62h16M151 72h10" stroke={SOFT} strokeWidth="3" strokeLinecap="round" />
     </>
   ),
+  laundry: (
+    <>
+      <rect x="36" y="22" width="74" height="98" rx="8" fill="#fff" stroke={INK} strokeWidth="3" />
+      <path d="M36 44h74" stroke={INK} strokeWidth="3" />
+      <circle cx="49" cy="33" r="4" fill={WARM} />
+      <circle cx="62" cy="33" r="4" fill={GREEN} />
+      <circle cx="73" cy="82" r="27" fill={PALE} stroke={BLUE} strokeWidth="3" />
+      <path d="M52 86c9-10 16 8 25 0s12-3 17-1" fill="none" stroke={BLUE} strokeWidth="3" strokeLinecap="round" />
+      <g className="art-move">
+        <path d="M146 34c0-6 9-6 9 0 0 5-5 4-5 10" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
+        <path d="M150 44l-26 18 8 13 7-5v40h30V70l7 5 8-13-26-18c-3 6-13 6-8 0z" fill={SOFT} stroke={BLUE} strokeWidth="3" strokeLinejoin="round" />
+        <path d="M159 84h5v11h-5z" fill={WARM} />
+      </g>
+    </>
+  ),
   services: (
     <>
       <path d="M48 18h58l22 22v82H48z" fill="#fff" stroke={INK} strokeWidth="3" strokeLinejoin="round" />

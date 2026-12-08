@@ -12,8 +12,8 @@ export function Hero() {
           Run billing, stock and accounts from one ERP.
         </h1>
         <p className="hero-in [animation-delay:160ms] mt-6 text-lg text-brand-100 max-w-2xl mx-auto leading-relaxed">
-          PAYNTTAX gives retail, supermarkets, cafes and restaurants one system for POS, purchase,
-          inventory, accounting and reports. Built for businesses in India and the GCC.
+          PAYNTTAX gives retail, supermarkets, cafes, restaurants and laundries billing, accounting
+          and reports in one system. Built for businesses in India and the GCC.
         </p>
         <div className="hero-in [animation-delay:240ms] mt-9 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
           <a

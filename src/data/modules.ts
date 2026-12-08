@@ -1,5 +1,5 @@
 import {
-  ShoppingCart, FileText, UtensilsCrossed, Truck, Boxes, Landmark, Percent, ChartColumn, Settings2,
+  ShoppingCart, FileText, UtensilsCrossed, Truck, Boxes, Landmark, Percent, ChartColumn, Settings2, Shirt,
   type LucideIcon,
 } from 'lucide-react';
 import { SHOTS } from '@/config/site';
@@ -68,6 +68,26 @@ export const MODULES: Module[] = [
       'Quarter, half and full portions',
       'Preparation notes on each item',
       'Packaging and delivery charges',
+    ],
+  },
+  {
+    id: 'laundry',
+    name: 'Laundry & Dry Cleaning',
+    icon: Shirt,
+    summary: 'Orders, piece tags, delivery and laundry reports.',
+    description:
+      'From the counter or a home pickup to handover, each order and each piece has a status. Switched on for laundry businesses.',
+    features: [
+      'Walk-in, customer pickup and home delivery orders',
+      'Garment, service, add-on and price list masters',
+      'Per piece and per kg pricing',
+      'Piece tags and token slips',
+      'Ready, full handover and part handover',
+      'Offers and coupons',
+      'Part payment and balance collection',
+      'Re-wash, returns and compensation',
+      'WhatsApp ready message, sent by your staff',
+      'Laundry dashboard and reports',
     ],
   },
   {

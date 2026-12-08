@@ -90,11 +90,11 @@ export const COMPARE_ROWS: { label: string; key: 'users' | 'branches' | 'warehou
 export const PRICING_FAQ: { q: string; a: string }[] = [
   {
     q: 'Is there a free trial?',
-    a: 'Yes. You get 14 days with every module open and no card needed. The trial is sized for testing: 1 branch and 1 warehouse, and users only for restaurant and cafe businesses.',
+    a: 'Yes. You get 14 days with every module for your business type open, and no card needed. The trial is sized for testing: 1 branch and 1 warehouse, and users only for restaurant and cafe businesses.',
   },
   {
     q: 'What is the difference between the plans?',
-    a: 'Every plan includes every module. Plans differ by the number of users, branches and warehouses, and by the level of support.',
+    a: 'Every plan includes every module for your business type. Plans differ by the number of users, branches and warehouses, and by the level of support.',
   },
   {
     q: 'What happens when the trial ends?',

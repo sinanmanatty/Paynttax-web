@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Check } from 'lucide-react';
+import { Check, Shirt, ShoppingBasket, Store, UtensilsCrossed } from 'lucide-react';
 import { CTABand, Container, PageHeader } from '../components/ui/Blocks';
 import { BusinessScene } from '../components/ui/BusinessScene';
 import { Reveal } from '../components/ui/Motion';
@@ -12,6 +12,7 @@ export default function Solutions() {
     <>
       <PageHeader
         eyebrow="Solutions"
+        icons={[ShoppingBasket, UtensilsCrossed, Shirt, Store]}
         title="The same ERP, set up for how you trade."
         sub="Pick your business type. PAYNTTAX turns on the screens it needs and hides the rest."
       />

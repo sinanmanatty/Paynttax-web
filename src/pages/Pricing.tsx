@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ChevronDown } from 'lucide-react';
+import { BadgeCheck, Building, Building2, CalendarCheck, Check, ChevronDown, CreditCard, Rocket, Store, TrendingUp, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { CTABand, PageHeader, Section, SectionHeading } from '../components/ui/Blocks';
 import {
@@ -14,6 +14,9 @@ import {
 import { MODULES } from '@/data/modules';
 import { signupUrlFor } from '@/config/site';
 import { COUNTRY_FOR_CURRENCY, useLivePlans } from '@/lib/livePlans';
+import { Reveal } from '../components/ui/Motion';
+
+const PLAN_ICONS = [Store, TrendingUp, Building2, Building];
 
 type Interval = 'yearly' | 'monthly';
 
@@ -39,7 +42,8 @@ export default function Pricing() {
       <PageHeader
         eyebrow="Pricing"
         title="Choose the right plan for your business"
-        sub={`Every plan includes every module. Start with a ${trialDays}-day free trial, no card needed.`}
+        sub={`Plans do not lock modules. Start with a ${trialDays}-day free trial, no card needed.`}
+        icons={[CreditCard, CalendarCheck, Users, Rocket]}
       />
 
       <Section>
@@ -97,12 +101,14 @@ export default function Pricing() {
         </p>
 
         <div className={cn('grid gap-5 sm:grid-cols-2 lg:gap-4 xl:gap-5', PLANS.length === 3 ? 'lg:grid-cols-3' : PLANS.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-4')}>
-          {PLANS.map((p) => (
+          {PLANS.map((p, index) => {
+            const PlanIcon = PLAN_ICONS[index % PLAN_ICONS.length];
+            return (
+            <Reveal key={p.id} delay={index * 0.08} className="h-full">
             <div
-              key={p.id}
               className={cn(
-                'relative rounded-lg border bg-white p-5 xl:p-6 flex flex-col',
-                p.featured ? 'border-brand-600 ring-1 ring-brand-600 shadow-md' : 'border-slate-200'
+                'relative h-full rounded-2xl border p-5 xl:p-6 flex flex-col transition-all hover:-translate-y-1 hover:shadow-xl',
+                p.featured ? 'border-brand-600 ring-2 ring-brand-600 shadow-xl bg-gradient-to-b from-brand-100 to-white' : 'border-slate-200 bg-white'
               )}
             >
               {p.featured && (
@@ -110,9 +116,12 @@ export default function Pricing() {
                   Most popular
                 </span>
               )}
+              <span className={cn('mb-4 flex h-12 w-12 items-center justify-center rounded-xl', p.featured ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-600')}>
+                <PlanIcon className="h-6 w-6" />
+              </span>
               <h2 className="text-lg font-bold text-slate-900">{p.name}</h2>
               <p className="mt-1 text-sm text-slate-600">{p.blurb}</p>
-              <p className="mt-5">
+              <p key={`${currency}-${interval}`} className="hero-in mt-5">
                 <span className="text-3xl xl:text-4xl font-bold text-slate-900">{fmt(yearly ? p.yearly[currency] : p.price[currency])}</span>
                 <span className="text-slate-500"> /{yearly ? 'year' : 'month'}</span>
               </p>
@@ -126,7 +135,7 @@ export default function Pricing() {
                   </li>
                 ))}
                 <li className="flex items-start gap-2 text-sm text-slate-700">
-                  <Check className="h-4 w-4 text-brand-600 shrink-0 mt-0.5" /> Every module included
+                  <Check className="h-4 w-4 text-brand-600 shrink-0 mt-0.5" /> All modules for your business type
                 </li>
               </ul>
               <a
@@ -142,7 +151,9 @@ export default function Pricing() {
                 Compare plans
               </a>
             </div>
-          ))}
+            </Reveal>
+            );
+          })}
         </div>
 
         <div className="mt-6 flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -165,7 +176,7 @@ export default function Pricing() {
         <div id="compare-plans" className="scroll-mt-24" />
         <SectionHeading
           title="Compare plans"
-          sub="Every plan includes the same modules. The table shows what changes between plans."
+          sub="Modules are the same on every plan. The table shows what changes between plans."
         />
         {/* Phone: pick one plan, list its limits. Tablet and up: full table. */}
         <div className="md:hidden">
@@ -242,9 +253,13 @@ export default function Pricing() {
       </Section>
 
       <Section>
-        <h2 className="text-xl font-bold text-slate-900">Included on every plan</h2>
-        <p className="mt-1 text-slate-600">All modules and features are the same on all {PLANS.length} plans. Open a group to see the list.</p>
-        <div className="mt-6 max-w-3xl space-y-3">
+        <h2 className="flex items-center gap-3 text-2xl font-bold text-slate-900">
+          <BadgeCheck className="h-7 w-7 text-brand-600" /> Included on every plan
+        </h2>
+        <p className="mt-2 text-slate-600">
+          The same on all {PLANS.length} plans. Your business type decides which modules you see. Open a group to see the list.
+        </p>
+        <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
           {MODULES.map((m) => (
             <div key={m.id} className="rounded-lg border border-slate-200 bg-white">
               <button
@@ -253,6 +268,9 @@ export default function Pricing() {
                 className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left font-medium text-slate-900"
               >
                 <span className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+                    <m.icon className="h-5 w-5" />
+                  </span>
                   {m.name}
                   <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700">{m.features.length}</span>
                 </span>

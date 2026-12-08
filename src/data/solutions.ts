@@ -1,4 +1,4 @@
-import { Store, ShoppingBasket, UtensilsCrossed, Coffee, Wrench, type LucideIcon } from 'lucide-react';
+import { Store, ShoppingBasket, UtensilsCrossed, Coffee, Wrench, Shirt, type LucideIcon } from 'lucide-react';
 
 export type Solution = {
   id: string;
@@ -73,6 +73,23 @@ export const SOLUTIONS: Solution[] = [
       'Thermal receipts',
     ],
     modules: ['restaurant', 'pos', 'inventory', 'reports'],
+  },
+  {
+    id: 'laundry',
+    name: 'Laundry & Dry Cleaning',
+    icon: Shirt,
+    tagline: 'Every piece tagged, tracked and returned.',
+    description:
+      'Take the order, tag each piece, mark it ready and hand it over with the payment settled.',
+    points: [
+      'Walk-in, customer pickup and home delivery orders',
+      'Price per piece or per kg, with add-ons',
+      'Tags for each piece and token slips',
+      'Offers, part payment and balance collection',
+      'WhatsApp ready message, sent by your staff',
+      'Re-wash, returns and compensation',
+    ],
+    modules: ['laundry', 'accounting', 'tax', 'reports'],
   },
   {
     id: 'services',

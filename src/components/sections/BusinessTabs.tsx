@@ -29,7 +29,7 @@ export function BusinessTabs() {
         sub="Choose a business type at signup. PAYNTTAX shows the screens that type needs."
       />
 
-      <div role="tablist" aria-label="Business type" onKeyDown={onKey} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div role="tablist" aria-label="Business type" onKeyDown={onKey} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {SOLUTIONS.map((s, i) => (
           <button
             key={s.id}
@@ -41,7 +41,7 @@ export function BusinessTabs() {
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             className={cn(
-              'flex flex-col items-center gap-2 rounded-xl border px-2 py-4 text-sm font-semibold transition-all cursor-pointer last:col-span-2 sm:last:col-span-1',
+              'flex flex-col items-center gap-2 rounded-xl border px-2 py-4 text-sm font-semibold transition-all cursor-pointer',
               i === active
                 ? 'border-brand-600 bg-brand-600 text-white shadow-lg -translate-y-0.5'
                 : 'border-slate-200 bg-white text-slate-700 hover:border-brand-400 hover:bg-brand-50'

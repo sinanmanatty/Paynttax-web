@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Barcode, Coffee, Croissant, Languages, Pause, Play, Receipt, ShoppingBasket, Smartphone,
+  Barcode, Coffee, Croissant, Languages, Pause, Play, Receipt, Shirt, ShoppingBasket, Smartphone,
   Store, Truck, UtensilsCrossed, Wrench,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -12,6 +12,7 @@ const ITEMS = [
   { text: 'Restaurants', icon: UtensilsCrossed },
   { text: 'Cafes', icon: Coffee },
   { text: 'Quick service', icon: Croissant },
+  { text: 'Laundry & dry cleaning', icon: Shirt },
   { text: 'Trading', icon: Truck },
   { text: 'Services', icon: Wrench },
   { text: 'GST and VAT ready', icon: Receipt },

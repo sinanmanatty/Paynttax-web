@@ -23,7 +23,7 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-semibold text-white">Product</h3>
             <ul className="mt-3 space-y-1">
-              {MODULES.slice(0, 6).map((m) => (
+              {MODULES.slice(0, 7).map((m) => (
                 <li key={m.id}><Link to={`/features#${m.id}`} className={linkCls}>{m.name}</Link></li>
               ))}
               <li><Link to="/features" className={linkCls}>All features</Link></li>

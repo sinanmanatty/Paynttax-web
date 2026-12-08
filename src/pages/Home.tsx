@@ -47,7 +47,7 @@ export default function Home() {
         <SectionHeading
           eyebrow="Modules"
           title="Everything a business runs on, in one system"
-          sub="Each module works on its own. Together they share one set of items, customers and ledgers."
+          sub="Your business type decides which modules you see. They share one set of customers and ledgers."
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {MODULES.map((m, i) => (
