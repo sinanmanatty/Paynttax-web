@@ -20,7 +20,7 @@ export const SITE = {
   phone: '+910000000000',
 };
 
-export const WHATSAPP_URL = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hi, I want a PAYNTTAX demo.')}`;
+export const WHATSAPP_URL = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hi, I want to know more about PAYNTTAX.')}`;
 
 // Product screenshots. Drop real files in /public/shots and set the path.
 // null shows a clean placeholder frame.
