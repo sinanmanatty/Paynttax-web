@@ -3,16 +3,16 @@ import { LOGIN_URL, SIGNUP_URL, SITE, WHATSAPP_URL } from '@/config/site';
 import { MODULES } from '@/data/modules';
 import { SOLUTIONS } from '@/data/solutions';
 
-const linkCls = 'inline-block py-1 text-sm text-slate-400 hover:text-white transition-colors break-words';
+const linkCls = 'inline-block py-1 text-sm text-blue-100 hover:text-white transition-colors break-words';
 
 export function Footer() {
   return (
-    <footer className="bg-navy-950 text-slate-300 border-t border-navy-800">
+    <footer className="bg-brand-900 text-blue-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-8">
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <img src="/logo-white.png" alt="PAYNTTAX" className="h-6 w-auto" />
-            <p className="mt-4 text-sm text-slate-400 leading-relaxed">
+            <p className="mt-4 text-sm text-blue-100 leading-relaxed">
               Cloud ERP for billing, inventory and accounting. For businesses in India and the GCC.
             </p>
           </div>
@@ -58,7 +58,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-navy-800 flex flex-col sm:flex-row justify-between gap-3 text-sm text-slate-500">
+        <div className="mt-10 pt-6 border-t border-white/25 flex flex-col sm:flex-row justify-between gap-3 text-sm text-blue-200">
           <p>© {new Date().getFullYear()} PAYNTTAX. All rights reserved.</p>
           <div className="flex gap-6">
             <Link to="/privacy" className="inline-block py-1 hover:text-white transition-colors">Privacy Policy</Link>
