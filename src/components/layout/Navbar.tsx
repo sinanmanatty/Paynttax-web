@@ -15,7 +15,7 @@ export function Navbar() {
   const navLinks = [
     { name: 'About', href: '/about' },
     { name: 'Features', href: '/features' },
-    { name: 'Solutions', href: '/solutions' },
+    { name: 'Services', href: '/services' },
     { name: 'Pricing', href: '/pricing' },
     { name: 'Contact', href: '/contact' },
   ];
@@ -32,13 +32,8 @@ export function Navbar() {
         <div className="flex justify-between items-center">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <Link to="/" className="flex items-center gap-2 group">
-              <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold text-xl group-hover:bg-brand-700 transition-colors">
-                P
-              </div>
-              <span className="font-bold text-xl tracking-tight text-navy-900">
-                PAYNTTAX
-              </span>
+            <Link to="/" className="flex items-center" aria-label="PAYNTTAX home">
+              <img src="/logo-blue.png" alt="PAYNTTAX" className="h-7 w-auto" />
             </Link>
           </div>
 

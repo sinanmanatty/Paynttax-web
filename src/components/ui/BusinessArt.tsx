@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 /** Original line illustrations, one per business type (ids from SOLUTIONS). */
 const INK = '#052556';
-const BLUE = '#0146ad';
+const BLUE = '#003df7';
 const SOFT = '#b6d3ff';
 const PALE = '#d9e8ff';
 const WARM = '#f59e0b';

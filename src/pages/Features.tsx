@@ -1,70 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  BookOpen, Boxes, Building2, ChartColumn, Check, ClipboardList, FileCheck, FileText, KeyRound,
-  Landmark, Percent, Printer, Receipt, ShoppingCart, Truck, Users,
-} from 'lucide-react';
-import { BrowserFrame } from '../components/ui/DeviceFrames';
+import { Boxes, ChartColumn, Check, Landmark, ShoppingCart } from 'lucide-react';
 import { CTABand, Container, PageHeader } from '../components/ui/Blocks';
-import { BusinessScene } from '../components/ui/BusinessScene';
-import { FlowVisual, type FlowStep } from '../components/ui/FlowVisual';
 import { Reveal } from '../components/ui/Motion';
-import { MODULES, type Module } from '@/data/modules';
+import { ProductBar, useProduct } from '../components/ui/ProductBar';
+import { QRFeaturesView } from '../components/sections/QRViews';
+import { MODULES } from '@/data/modules';
 import { cn } from '@/lib/utils';
-
-// Modules without a screenshot get a picture of how their documents move.
-const FLOWS: Record<string, FlowStep[]> = {
-  sales: [
-    { text: 'Quotation', icon: FileText },
-    { text: 'Sales Order', icon: ClipboardList },
-    { text: 'Delivery Note', icon: Truck },
-    { text: 'Tax Invoice', icon: FileCheck },
-  ],
-  purchase: [
-    { text: 'Purchase Order', icon: ClipboardList },
-    { text: 'Purchase bill', icon: Receipt },
-    { text: 'Stock added', icon: Boxes },
-    { text: 'Supplier ledger updated', icon: BookOpen },
-  ],
-  accounting: [
-    { text: 'Sale, purchase or voucher', icon: Receipt },
-    { text: 'Posted to ledgers', icon: BookOpen },
-    { text: 'Trial Balance', icon: Landmark },
-    { text: 'Profit & Loss, Balance Sheet', icon: ChartColumn },
-  ],
-  tax: [
-    { text: 'Set tax model once', icon: Percent },
-    { text: 'Applied on every bill', icon: Receipt },
-    { text: 'Input and Output Tax reports', icon: FileText },
-    { text: 'Tax Summary', icon: ChartColumn },
-  ],
-  admin: [
-    { text: 'Branches and warehouses', icon: Building2 },
-    { text: 'Users', icon: Users },
-    { text: 'Permissions per role', icon: KeyRound },
-    { text: 'Print templates', icon: Printer },
-  ],
-};
-
-// Modules shown as an example business screen.
-const SCENE_FOR: Record<string, string> = { restaurant: 'restaurant', laundry: 'laundry' };
-
-function Visual({ m }: { m: Module }) {
-  if (m.shot) {
-    return (
-      <Reveal>
-        <BrowserFrame src={m.shot.src} label={m.shot.label} className="shadow-lg" />
-      </Reveal>
-    );
-  }
-  if (SCENE_FOR[m.id]) {
-    return (
-      <Reveal>
-        <BusinessScene id={SCENE_FOR[m.id]} />
-      </Reveal>
-    );
-  }
-  return FLOWS[m.id] ? <FlowVisual steps={FLOWS[m.id]} label={`${m.name} flow`} /> : null;
-}
 
 /** Id of the module currently in the reading area, for the side menu. */
 function useActiveModule() {
@@ -91,7 +32,7 @@ function useActiveModule() {
   return active;
 }
 
-export default function Features() {
+function FeaturesERP() {
   const active = useActiveModule();
   const bar = useRef<HTMLElement>(null);
 
@@ -160,24 +101,29 @@ export default function Features() {
                 </div>
                 <p className="mt-4 text-slate-600 leading-relaxed max-w-2xl">{m.description}</p>
               </Reveal>
-              <div className="mt-7 grid gap-8 xl:grid-cols-[1fr_1.35fr] items-start">
-                <ul className="space-y-2.5">
+              <ul className="mt-6 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
                   {m.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm text-slate-700">
                       <Check className="h-4 w-4 text-brand-600 shrink-0 mt-0.5" /> {f}
                     </li>
                   ))}
                 </ul>
-                <div className="min-w-0">
-                  <Visual m={m} />
-                </div>
-              </div>
             </section>
           ))}
         </div>
       </Container>
 
       <CTABand />
+    </>
+  );
+}
+
+export default function Features() {
+  const product = useProduct();
+  return (
+    <>
+      <ProductBar product={product} />
+      {product === 'qr' ? <QRFeaturesView /> : <FeaturesERP />}
     </>
   );
 }

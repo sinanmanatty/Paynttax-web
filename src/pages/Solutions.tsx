@@ -3,15 +3,17 @@ import { Check, Shirt, ShoppingBasket, Store, UtensilsCrossed } from 'lucide-rea
 import { CTABand, Container, PageHeader } from '../components/ui/Blocks';
 import { BusinessScene } from '../components/ui/BusinessScene';
 import { Reveal } from '../components/ui/Motion';
+import { ProductBar, useProduct } from '../components/ui/ProductBar';
+import { QRSolutionsView } from '../components/sections/QRViews';
 import { SOLUTIONS } from '@/data/solutions';
 import { MODULES } from '@/data/modules';
 import { cn } from '@/lib/utils';
 
-export default function Solutions() {
+function ServicesERP() {
   return (
     <>
       <PageHeader
-        eyebrow="Solutions"
+        eyebrow="Services"
         icons={[ShoppingBasket, UtensilsCrossed, Shirt, Store]}
         title="The same ERP, set up for how you trade."
         sub="Pick your business type. PAYNTTAX turns on the screens it needs and hides the rest."
@@ -22,7 +24,7 @@ export default function Solutions() {
           {SOLUTIONS.map((s) => (
             <Link
               key={s.id}
-              to={`/solutions#${s.id}`}
+              to={`/services#${s.id}`}
               className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-700 transition-colors"
             >
               <s.icon className="h-4 w-4" /> {s.name}
@@ -73,6 +75,16 @@ export default function Solutions() {
       ))}
 
       <CTABand />
+    </>
+  );
+}
+
+export default function Solutions() {
+  const product = useProduct();
+  return (
+    <>
+      <ProductBar product={product} />
+      {product === 'qr' ? <QRSolutionsView /> : <ServicesERP />}
     </>
   );
 }

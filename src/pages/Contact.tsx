@@ -74,11 +74,12 @@ export default function Contact() {
                 <input value={form.business} onChange={set('business')} className={input} autoComplete="organization" />
               </label>
               <label className="text-sm font-medium text-slate-700 sm:col-span-2">
-                Business type
+                Enquiry for
                 <select value={form.type} onChange={set('type')} className={input}>
                   {SOLUTIONS.map((s) => (
                     <option key={s.id}>{s.name}</option>
                   ))}
+                  <option>QR Entry Pass System</option>
                   <option>Other</option>
                 </select>
               </label>

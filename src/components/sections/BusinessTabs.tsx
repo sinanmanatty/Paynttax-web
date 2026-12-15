@@ -24,7 +24,7 @@ export function BusinessTabs() {
     <Section>
       <SectionHeading
         center
-        eyebrow="Solutions"
+        eyebrow="Services"
         title="Set up for your kind of business"
         sub="Choose a business type at signup. PAYNTTAX shows the screens that type needs."
       />
@@ -68,7 +68,7 @@ export function BusinessTabs() {
                   </li>
                 ))}
               </ul>
-              <Link to={`/solutions#${current.id}`} className={cn(btnPrimary, 'mt-7')}>
+              <Link to={`/services#${current.id}`} className={cn(btnPrimary, 'mt-7')}>
                 More about {current.name} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

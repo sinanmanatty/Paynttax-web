@@ -13,11 +13,9 @@ export const signupUrlFor = (country?: string) =>
 
 export const SITE = {
   name: 'PAYNTTAX',
-  email: 'hello@paynttax.com',
-  // TODO BEFORE LAUNCH: real numbers. WhatsApp = digits only with country code.
-  // Until then the Contact page and WhatsApp buttons reach nobody.
-  whatsapp: '910000000000',
-  phone: '+910000000000',
+  email: 'info@paynttax.com',
+  whatsapp: '919854445544',
+  phone: '+919854445544',
 };
 
 export const WHATSAPP_URL = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hi, I want to know more about PAYNTTAX.')}`;

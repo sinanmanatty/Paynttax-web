@@ -1,47 +1,25 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Hero } from '../components/sections/Hero';
+import { ProductChooser } from '../components/sections/ProductChooser';
 import { ScreenShowcase } from '../components/sections/ScreenShowcase';
-import { BusinessStrip } from '../components/sections/BusinessStrip';
 import { BusinessTabs } from '../components/sections/BusinessTabs';
-import { StatsBand } from '../components/sections/StatsBand';
 import { Reveal } from '../components/ui/Motion';
-import { BrowserFrame } from '../components/ui/DeviceFrames';
-import { Card, CTABand, Section, SectionHeading, btnOutline } from '../components/ui/Blocks';
+import { CTABand, Section, SectionHeading, btnOutline } from '../components/ui/Blocks';
 import { cn } from '@/lib/utils';
 import { MODULES } from '@/data/modules';
 import { PRICING_IS_PLACEHOLDER } from '@/data/plans';
 import { useLivePlans } from '@/lib/livePlans';
-import { SHOTS } from '@/config/site';
-
-const HIGHLIGHTS = [
-  {
-    title: 'One entry, every book updated',
-    text: 'A sale at the counter reduces stock, posts to the ledger and shows in the tax report. Nothing is entered twice.',
-    points: ['Stock, ledgers and tax move together', 'Returns reverse the original entry', 'Reports read live data'],
-    shot: { src: SHOTS.reports, label: 'Reports' },
-  },
-  {
-    title: 'Stock you can trust',
-    text: 'Track items by batch and expiry, or by serial number. See what is in each branch, warehouse and location.',
-    points: ['Batch and expiry tracking', 'Serial-numbered units', 'Transfers between branches'],
-    shot: { src: SHOTS.stock, label: 'Stock' },
-  },
-  {
-    title: 'Built for the restaurant floor',
-    text: 'Waiters order at the table, the kitchen sees it at once, and the bill is ready when the guest is.',
-    points: ['KOT and Kitchen Display', 'Tables, floors and sections', 'Dine-in, takeaway, delivery, online'],
-    shot: { src: SHOTS.pos, label: 'POS' },
-  },
-];
 
 export default function Home() {
-  const { plans: PLANS, live, trialDays } = useLivePlans();
+  const { plans: PLANS, live } = useLivePlans();
+  const [picked, setPicked] = useState<string | null>(null);
   return (
     <>
       <Hero />
       <ScreenShowcase />
-      <BusinessStrip />
+      <ProductChooser />
 
       <Section>
         <SectionHeading
@@ -70,32 +48,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section tone="muted" className="overflow-hidden">
-        <div className="space-y-16">
-          {HIGHLIGHTS.map((h, i) => (
-            <div key={h.title} className="grid lg:grid-cols-2 gap-10 items-center">
-              <Reveal x={i % 2 === 1 ? 32 : -32} y={0} className={i % 2 === 1 ? 'lg:order-2' : ''}>
-                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">{h.title}</h2>
-                <p className="mt-3 text-slate-600 leading-relaxed">{h.text}</p>
-                <ul className="mt-5 space-y-2">
-                  {h.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2 text-slate-700">
-                      <Check className="h-5 w-5 text-brand-600 shrink-0 mt-0.5" /> {p}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <BrowserFrame src={h.shot.src} label={h.shot.label} className="shadow-lg" />
-              </Reveal>
-            </div>
-          ))}
-        </div>
-      </Section>
-
       <BusinessTabs />
-
-      <StatsBand trialDays={trialDays} />
 
       <Section tone="muted">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
@@ -106,13 +59,19 @@ export default function Home() {
         </div>
         <div className={cn('grid gap-4 sm:grid-cols-2', PLANS.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
           {PLANS.map((p) => (
-            <Card key={p.id} className={p.featured ? 'border-brand-600 ring-1 ring-brand-600' : ''}>
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={(picked ?? (PLANS.find((x) => x.featured)?.id ?? null)) === p.id}
+              onClick={() => setPicked(p.id)}
+              className={cn('text-left rounded-lg border bg-white p-5 transition-all cursor-pointer hover:border-brand-400 hover:shadow-md', (picked ?? (PLANS.find((x) => x.featured)?.id ?? null)) === p.id ? 'border-brand-600 ring-2 ring-brand-600' : 'border-slate-200')}
+            >
               <h3 className="font-semibold text-slate-900">{p.name}</h3>
               <p className="mt-1 text-sm text-slate-600">{p.blurb}</p>
               <p className="mt-4 text-sm text-slate-700">
                 {p.users} · {p.branches} · {p.warehouses}
               </p>
-            </Card>
+            </button>
           ))}
         </div>
         {PRICING_IS_PLACEHOLDER && !live && <p className="mt-4 text-xs text-slate-500">Plans shown are provisional.</p>}

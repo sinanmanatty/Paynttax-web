@@ -1,15 +1,14 @@
 import { useState, type KeyboardEvent } from 'react';
-import { BadgeCheck, BookOpen, Boxes, ChartColumn, LayoutDashboard, Percent, ShoppingCart, Smartphone } from 'lucide-react';
+import { BadgeCheck, BookOpen, Boxes, ChartColumn, LayoutDashboard, Percent, ShoppingCart } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SHOTS } from '@/config/site';
-import { BrowserFrame, PhoneFrame } from '../ui/DeviceFrames';
+import { BrowserFrame } from '../ui/DeviceFrames';
 
 const SCREENS = [
   { id: 'dashboard', name: 'Dashboard', icon: LayoutDashboard, src: SHOTS.dashboard, text: 'Sales, collections, dues and low stock for each branch.' },
   { id: 'pos', name: 'POS', icon: ShoppingCart, src: SHOTS.pos, text: 'Scan or tap items, apply offers and take payment.' },
   { id: 'stock', name: 'Stock', icon: Boxes, src: SHOTS.stock, text: 'Stock by branch, warehouse, batch and serial number.' },
   { id: 'reports', name: 'Reports', icon: ChartColumn, src: SHOTS.reports, text: 'Financial, sales, stock and audit reports on live data.' },
-  { id: 'mobile', name: 'Mobile', icon: Smartphone, src: SHOTS.mobile, text: 'Check the business from your phone browser.' },
 ];
 
 // What one saved bill does: shown arriving one after another around the screen.
@@ -48,26 +47,11 @@ export function ScreenShowcase() {
                   i === active ? 'visible opacity-100 translate-y-0' : 'invisible opacity-0 translate-y-3'
                 )}
               >
-                {s.id === 'mobile' ? (
-                  <div className="h-full flex items-center justify-center rounded-xl bg-gradient-to-b from-brand-100 to-brand-50 py-4 shadow-2xl">
-                    <PhoneFrame src={s.src} label={s.name} className="w-[30%] max-w-[14rem]" />
-                  </div>
-                ) : (
-                  <BrowserFrame src={s.src} label={s.name} />
-                )}
+                <BrowserFrame src={s.src} label={s.name} />
               </div>
             ))}
           </div>
 
-          {/* Phone beside the desktop screen, on the first tab only. */}
-          <PhoneFrame
-            src={SHOTS.mobile}
-            label="PAYNTTAX on a phone"
-            className={cn(
-              'absolute -right-2 lg:-right-10 -bottom-5 w-20 sm:w-32 lg:w-40 transition-all duration-500',
-              active === 0 ? 'visible opacity-100' : 'invisible opacity-0 translate-y-4'
-            )}
-          />
 
           <div className="hidden lg:block" aria-hidden="true">
             {FLOW.map((f, i) => (

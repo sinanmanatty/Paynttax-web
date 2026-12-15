@@ -11,17 +11,14 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-8">
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
-            <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-md bg-brand-600 flex items-center justify-center text-white font-bold text-lg">P</span>
-              <span className="font-bold text-lg tracking-tight text-white">PAYNTTAX</span>
-            </div>
+            <img src="/logo-white.png" alt="PAYNTTAX" className="h-6 w-auto" />
             <p className="mt-4 text-sm text-slate-400 leading-relaxed">
               Cloud ERP for billing, inventory and accounting. For businesses in India and the GCC.
             </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-white">Product</h3>
+            <h3 className="text-sm font-semibold text-white">PAYNTTAX ERP</h3>
             <ul className="mt-3 space-y-1">
               {MODULES.slice(0, 7).map((m) => (
                 <li key={m.id}><Link to={`/features#${m.id}`} className={linkCls}>{m.name}</Link></li>
@@ -31,10 +28,10 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-white">Solutions</h3>
+            <h3 className="text-sm font-semibold text-white">Services</h3>
             <ul className="mt-3 space-y-1">
               {SOLUTIONS.map((s) => (
-                <li key={s.id}><Link to={`/solutions#${s.id}`} className={linkCls}>{s.name}</Link></li>
+                <li key={s.id}><Link to={`/services#${s.id}`} className={linkCls}>{s.name}</Link></li>
               ))}
             </ul>
           </div>
@@ -43,6 +40,7 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-white">Company</h3>
             <ul className="mt-3 space-y-1">
               <li><Link to="/about" className={linkCls}>About</Link></li>
+              <li><Link to="/features?product=qr" className={linkCls}>QR Entry Pass System</Link></li>
               <li><Link to="/pricing" className={linkCls}>Pricing</Link></li>
               <li><Link to="/contact" className={linkCls}>Contact</Link></li>
               <li><a href={LOGIN_URL} className={linkCls}>Login</a></li>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BadgeCheck, Building, Building2, CalendarCheck, Check, ChevronDown, CreditCard, Rocket, Store, TrendingUp, Users } from 'lucide-react';
+import { Building, Building2, CalendarCheck, Check, ChevronDown, CreditCard, Rocket, Store, TrendingUp, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { CTABand, PageHeader, Section, SectionHeading } from '../components/ui/Blocks';
 import {
@@ -11,20 +11,20 @@ import {
   YEARLY_SAVING_PCT,
   type Currency,
 } from '@/data/plans';
-import { MODULES } from '@/data/modules';
 import { signupUrlFor } from '@/config/site';
 import { COUNTRY_FOR_CURRENCY, useLivePlans } from '@/lib/livePlans';
 import { Reveal } from '../components/ui/Motion';
+import { ProductBar, useProduct } from '../components/ui/ProductBar';
+import { QRPricingView } from '../components/sections/QRViews';
 
 const PLAN_ICONS = [Store, TrendingUp, Building2, Building];
 
 type Interval = 'yearly' | 'monthly';
 
-export default function Pricing() {
+function PricingERP() {
   const [currency, setCurrency] = useState<Currency>('INR');
   const [interval, setInterval] = useState<Interval>('yearly');
   const [open, setOpen] = useState<number | null>(0);
-  const [group, setGroup] = useState<string | null>(null);
   const [comparePlan, setComparePlan] = useState(1);
   const cur = CURRENCIES.find((c) => c.code === currency)!;
   const { plans: PLANS, taxFor, trialDays, live } = useLivePlans();
@@ -252,44 +252,6 @@ export default function Pricing() {
         </div>
       </Section>
 
-      <Section>
-        <h2 className="flex items-center gap-3 text-2xl font-bold text-slate-900">
-          <BadgeCheck className="h-7 w-7 text-brand-600" /> Included on every plan
-        </h2>
-        <p className="mt-2 text-slate-600">
-          The same on all {PLANS.length} plans. Your business type decides which modules you see. Open a group to see the list.
-        </p>
-        <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
-          {MODULES.map((m) => (
-            <div key={m.id} className="rounded-lg border border-slate-200 bg-white">
-              <button
-                onClick={() => setGroup(group === m.id ? null : m.id)}
-                aria-expanded={group === m.id}
-                className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left font-medium text-slate-900"
-              >
-                <span className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
-                    <m.icon className="h-5 w-5" />
-                  </span>
-                  {m.name}
-                  <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700">{m.features.length}</span>
-                </span>
-                <ChevronDown className={cn('h-5 w-5 shrink-0 text-slate-400 transition-transform', group === m.id && 'rotate-180')} />
-              </button>
-              {group === m.id && (
-                <ul className="grid gap-x-6 gap-y-2 border-t border-slate-200 px-4 py-4 sm:grid-cols-2">
-                  {m.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-slate-700">
-                      <Check className="h-4 w-4 text-brand-600 shrink-0 mt-0.5" /> {f}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
-      </Section>
-
       <Section tone="muted">
         <SectionHeading title="Frequently asked questions" />
         <div className="max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
@@ -310,6 +272,16 @@ export default function Pricing() {
       </Section>
 
       <CTABand />
+    </>
+  );
+}
+
+export default function Pricing() {
+  const product = useProduct();
+  return (
+    <>
+      <ProductBar product={product} />
+      {product === 'qr' ? <QRPricingView /> : <PricingERP />}
     </>
   );
 }

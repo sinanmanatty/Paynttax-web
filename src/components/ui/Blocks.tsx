@@ -21,7 +21,7 @@ export function PageHeader({
   icons?: LucideIcon[];
 }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800 to-navy-900 text-white">
+    <section className="relative overflow-hidden bg-brand-600 text-white">
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <Container className="relative py-14 lg:py-20 flex items-center justify-between gap-10">
         <div>
@@ -97,7 +97,7 @@ export const btnOutline =
 
 export function CTABand() {
   return (
-    <section className="bg-navy-900 text-white">
+    <section className="bg-brand-600 text-white">
       <Container className="py-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
         <div>
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Try PAYNTTAX free for 14 days.</h2>

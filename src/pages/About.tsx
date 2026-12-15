@@ -1,52 +1,26 @@
 import { Link } from 'react-router-dom';
-import {
-  BadgeCheck, BookOpen, Boxes, ChartColumn, Check, Globe, Layers, Percent, Receipt, Repeat,
-  Rocket, Settings2, ShieldCheck, UserPlus, X,
-} from 'lucide-react';
+import { BookOpen, Boxes, ChartColumn, Cloud, Coins, Languages, Layers, Percent, Receipt, Repeat, Rocket, Settings2, ShieldCheck, UserPlus } from 'lucide-react';
 import { CTABand, PageHeader, Section, SectionHeading, btnOutline } from '../components/ui/Blocks';
-import { BusinessArt } from '../components/ui/BusinessArt';
 import { FlowVisual } from '../components/ui/FlowVisual';
 import { Reveal } from '../components/ui/Motion';
-import { SOLUTIONS } from '@/data/solutions';
 
-const PRINCIPLES = [
-  {
-    icon: Repeat,
-    tone: 'bg-brand-600',
-    title: 'Enter it once',
-    text: 'A bill at the counter updates stock, ledgers and tax together. Staff never re-key the same sale into a second system.',
-  },
-  {
-    icon: Layers,
-    tone: 'bg-emerald-600',
-    title: 'Fit the business type',
-    text: 'A restaurant sees tables and KOT. A hypermarket sees serial numbers. A laundry sees orders and piece tags.',
-  },
-  {
-    icon: ShieldCheck,
-    tone: 'bg-amber-500',
-    title: 'Control who does what',
-    text: 'Role-based permissions decide what each user can open. User Activity and Audit reports show who changed what.',
-  },
-  {
-    icon: Globe,
-    tone: 'bg-violet-600',
-    title: 'Built for India and the GCC',
-    text: 'GST and VAT tax models, local currency per company, and an interface in English, Arabic and Hindi.',
-  },
+const BELIEFS = [
+  { icon: Repeat, title: 'Enter it once', text: 'A bill at the counter updates stock, ledgers and tax together. Nobody re-types the same sale.' },
+  { icon: Layers, title: 'Fit the business', text: 'A restaurant sees tables and KOT. A supermarket sees barcodes and batches. A laundry sees orders and piece tags.' },
+  { icon: ShieldCheck, title: 'Control who does what', text: 'Role-based permissions decide what each user can open. Activity and audit reports show who changed what.' },
+];
+
+const REGION = [
+  { icon: Percent, title: 'GST and VAT', text: 'Tax models for India and the GCC.' },
+  { icon: Coins, title: 'Local currency', text: 'Each company works in its own currency.' },
+  { icon: Languages, title: 'Three languages', text: 'English, Arabic and Hindi.' },
+  { icon: Cloud, title: 'Cloud based', text: 'Open it from any browser, at any branch.' },
 ];
 
 const STEPS = [
   { icon: UserPlus, title: 'Sign up', text: 'Create your company with an email and mobile number. The trial starts at once.' },
   { icon: Settings2, title: 'Set up', text: 'Add your items or services, customers and suppliers. Enter opening balances.' },
   { icon: Rocket, title: 'Start billing', text: 'Take the first bill or order. Accounts and reports update from that moment.' },
-];
-
-const PROBLEMS = [
-  ['Billing in one tool, accounts in another', 'One system. Sales post to the books as they happen.'],
-  ['Stock counts that never match', 'Every sale, purchase, return and transfer moves stock in the same entry.'],
-  ['Month-end spent exporting spreadsheets', 'Profit & Loss, Balance Sheet and tax reports read live data.'],
-  ['No record of who changed a bill', 'Activity and audit logs on every user.'],
 ];
 
 const ONE_BILL = [
@@ -64,7 +38,7 @@ export default function About() {
         eyebrow="About"
         title="An ERP that small and mid-size businesses can run themselves."
         sub="PAYNTTAX puts billing, stock and accounting in one cloud system, for shops, supermarkets, restaurants, laundries and trading businesses."
-        icons={[Receipt, BadgeCheck, Globe, ShieldCheck]}
+        icons={[Receipt, Boxes, ChartColumn]}
       />
 
       <Section>
@@ -78,23 +52,14 @@ export default function About() {
       </Section>
 
       <Section tone="muted">
-        <SectionHeading center eyebrow="Why it exists" title="The problems it replaces" />
-        <div className="grid md:grid-cols-2 gap-5">
-          {PROBLEMS.map(([before, after], i) => (
-            <Reveal key={before} delay={(i % 2) * 0.1} className="h-full">
-              <div className="h-full rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
-                <p className="flex items-start gap-3 text-sm text-slate-500">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-600">
-                    <X className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span><span className="sr-only">Before: </span>{before}</span>
-                </p>
-                <p className="mt-4 flex items-start gap-3 border-t border-slate-100 pt-4 font-semibold text-slate-900">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                    <Check className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span><span className="sr-only">With PAYNTTAX: </span>{after}</span>
-                </p>
+        <SectionHeading center eyebrow="Our mission" title="Run a business without juggling five tools" sub="Small and mid-size businesses should not need an IT team to keep billing, stock and accounts in step. PAYNTTAX is built so the owner and the counter staff can run it themselves." />
+        <div className="grid md:grid-cols-3 gap-4">
+          {BELIEFS.map((b, i) => (
+            <Reveal key={b.title} delay={i * 0.08} className="h-full">
+              <div className="h-full rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 text-white"><b.icon className="h-6 w-6" /></span>
+                <h3 className="mt-4 font-semibold text-slate-900">{b.title}</h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{b.text}</p>
               </div>
             </Reveal>
           ))}
@@ -102,37 +67,31 @@ export default function About() {
       </Section>
 
       <Section>
-        <SectionHeading center eyebrow="Who it is for" title="Set up for how you trade" />
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-          {SOLUTIONS.map((s, i) => (
-            <Reveal key={s.id} delay={(i % 3) * 0.08} className="h-full">
-              <Link
-                to={`/solutions#${s.id}`}
-                className="group block h-full rounded-2xl border border-slate-200 p-4 text-center transition-all hover:border-brand-400 hover:shadow-lg"
-              >
-                <BusinessArt id={s.id} className="mx-auto w-full max-w-[13rem]" />
-                <h3 className="mt-3 font-semibold text-slate-900">{s.name}</h3>
-                <p className="mt-1 text-sm text-slate-600">{s.tagline}</p>
-              </Link>
-            </Reveal>
+        <SectionHeading center eyebrow="Where we work" title="Built for India and the GCC" />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {REGION.map((r) => (
+            <div key={r.title} className="rounded-xl border border-slate-200 p-5 text-center">
+              <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><r.icon className="h-5 w-5" /></span>
+              <h3 className="mt-3 font-semibold text-slate-900">{r.title}</h3>
+              <p className="mt-1 text-sm text-slate-600">{r.text}</p>
+            </div>
           ))}
         </div>
       </Section>
 
       <Section tone="muted">
-        <SectionHeading center eyebrow="How it is built" title="Four rules behind the product" />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {PRINCIPLES.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.08} className="h-full">
-              <div className="h-full rounded-2xl bg-white p-6 shadow-md ring-1 ring-slate-200 transition-transform hover:-translate-y-1">
-                <span className={`flex h-14 w-14 items-center justify-center rounded-2xl text-white ${p.tone}`}>
-                  <p.icon className="h-7 w-7" />
-                </span>
-                <h3 className="mt-4 font-semibold text-slate-900">{p.title}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{p.text}</p>
-              </div>
-            </Reveal>
-          ))}
+        <SectionHeading center title="What we offer" />
+        <div className="grid md:grid-cols-2 gap-4">
+          <Link to="/features" className="block rounded-2xl border border-slate-200 bg-white p-6 hover:border-brand-400 hover:shadow-lg transition-all">
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-600">ERP</p>
+            <h3 className="mt-1 text-xl font-bold text-slate-900">PAYNTTAX ERP</h3>
+            <p className="mt-2 text-slate-600">Cloud ERP for accounting, inventory and POS.</p>
+          </Link>
+          <Link to="/features?product=qr" className="block rounded-2xl border border-slate-200 bg-white p-6 hover:border-brand-400 hover:shadow-lg transition-all">
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-600">QR</p>
+            <h3 className="mt-1 text-xl font-bold text-slate-900">QR Entry Pass System</h3>
+            <p className="mt-2 text-slate-600">Secure QR passes for events, with phone scanning at the gate.</p>
+          </Link>
         </div>
       </Section>
 
